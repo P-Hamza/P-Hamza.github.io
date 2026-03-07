@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamza Patel — Android Developer</title>
+  <meta name="description" content="Hamza Patel — Android Developer & BCA Final Year Student from Gujarat, India.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 90% 90% at 55% 50%, black 30%, transparent 100%);
+    }
+    .orb-hero1 {
+      width: 680px; height: 680px;
+      top: -160px; right: -120px;
+      animation: floatY 9s ease-in-out infinite;
+    }
+    .orb-hero2 {
+      width: 440px; height: 440px;
+      bottom: -60px; left: -80px;
+      animation: floatY 12s ease-in-out infinite reverse;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 80px 56px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      width: 100%;
+    }
+
+  
+  
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(0,255,136,0.2);
+      background: rgba(0,255,136,0.04);
+      padding: 8px 18px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      animation: fadeIn 0.6s ease both;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.8rem, 6.5vw, 6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 0.93;
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+    .hero-name .n1 { display:block; color: var(--text); }
+    .hero-name .n2 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(0,229,255,0.45);
+      font-style: italic;
+    }
+
+    .hero-roles {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 32px;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: var(--text-dim);
+      max-width: 500px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.7s ease 0.35s both;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 500; }
+
+    .hero-ctas {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 64px;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+
+    .hero-stats {
+      display: flex; gap: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.7s ease 0.5s both;
+    }
+
+    .stat-n {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .stat-l {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* RIGHT — VISUAL CARD */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      animation: fadeUp 0.7s ease 0.25s both;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    .profile-card-inner {
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .profile-avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--bg);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .profile-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,229,255,0.2);
+    }
+    .profile-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .profile-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+    }
+    .profile-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .profile-tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+    .profile-card-footer {
+      padding: 16px 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      background: var(--surface2);
+    }
+    .pf-item {
+      text-align: center;
+    }
+    .pf-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .pf-key {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .floating-chip {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .chip1 { top: -16px; right: -48px; animation: floatY 4s ease-in-out infinite; }
+    .chip2 { bottom: 40px; right: -56px; animation: floatY 5s ease-in-out 1.5s infinite; }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px; left: 56px;
+      display: flex; align-items: center; gap: 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: fadeIn 1s ease 0.8s both;
+    }
+    .scroll-indicator::before {
+      content: '';
+      width: 36px; height: 1px;
+      background: var(--text-muted);
+    }
+
+    /* QUICK LINKS BAR */
+    .quick-links {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .quick-links-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 56px;
+      display: flex;
+    }
+    .quick-link-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 28px 0;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.3s;
+      text-decoration: none;
+      color: var(--text);
+      padding-left: 32px;
+    }
+    .quick-link-item:first-child { padding-left: 0; }
+    .quick-link-item:last-child { border-right: none; }
+    .quick-link-item:hover { background: rgba(0,229,255,0.02); }
+    .ql-icon {
+      width: 44px; height: 44px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: border-color 0.3s;
+    }
+    .quick-link-item:hover .ql-icon { border-color: var(--accent); }
+
+    .ql-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .ql-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+    .ql-arrow {
+      margin-left: auto;
+      padding-right: 28px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .quick-link-item:hover .ql-arrow { color: var(--accent); transform: translate(4px,-4px); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 48px 24px; gap: 48px; }
+      .hero-right { display: none; }
+      .scroll-indicator { left: 24px; }
+      .quick-links-inner { padding: 0 24px; flex-direction: column; }
+      .quick-link-item { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 0; }
+      .quick-link-item:last-child { border-bottom: none; }
+      .ql-arrow { padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">HP<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-num">01.</span> Home</a></li>
+    <li><a href="about.html"><span class="nav-num">02.</span> About</a></li>
+    <li><a href="skills.html"><span class="nav-num">03.</span> Skills</a></li>
+    <li><a href="projects.html"><span class="nav-num">04.</span> Projects</a></li>
+    <li><a href="resume.html"><span class="nav-num">05.</span> Resume</a></li>
+    <li><a href="contact.html"><span class="nav-num">06.</span> Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-hire">Hire Me →</a>
+  <div class="nav-hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="skills.html">Skills</a>
+  <a href="projects.html">Projects</a>
+  <a href="resume.html">Resume</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="orb orb-cyan  orb-hero1"></div>
+    <div class="orb orb-purple orb-hero2"></div>
+
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-status">
+          <span class="dot-pulse"></span>
+          Available for Opportunities
+        </div>
+        <div class="hero-eyebrow">Android &amp; Software Developer</div>
+        <h1 class="hero-name">
+          <span class="n1">Hamza</span>
+          <span class="n2">Patel.</span>
+        </h1>
+        <div class="hero-roles">
+          <span class="badge purple">Android Dev</span>
+          <span class="badge accent">Java / Kotlin</span>
+          <span class="badge">Firebase</span>
+          <span class="badge">ML Enthusiast</span>
+        </div>
+        <p class="hero-desc">
+          A <strong>BCA Final Year Student</strong> at VNSGU building real-world Android apps, web applications, and machine learning solutions. Passionate about writing clean, efficient code.
+        </p>
+        <div class="hero-ctas">
+          <a href="projects.html" class="btn btn-filled">View Projects →</a>
+          <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+          <a href="resume.html"  class="btn btn-accent2">View Resume</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-n">4+</div><div class="stat-l">Projects</div></div>
+          <div class="stat"><div class="stat-n">7+</div><div class="stat-l">Languages</div></div>
+          <div class="stat"><div class="stat-n">8.2</div><div class="stat-l">Best CGPA</div></div>
+          <div class="stat"><div class="stat-n">21</div><div class="stat-l">Age</div></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div style="position:relative;">
+          <div class="profile-card">
+            <div class="profile-card-inner">
+              <div class="profile-avatar">HP</div>
+              <div class="profile-name">Hamza Patel</div>
+              <div class="profile-title">// Android Developer</div>
+              <div class="profile-tags">
+                <span class="profile-tag">Java</span>
+                <span class="profile-tag">Kotlin</span>
+                <span class="profile-tag">Firebase</span>
+                <span class="profile-tag">Python</span>
+                <span class="profile-tag">MySQL</span>
+              </div>
+              <div class="badge green" style="font-size:0.68rem;">
+                <span class="dot-pulse"></span> Open to Work
+              </div>
+            </div>
+            <div class="profile-card-footer">
+              <div class="pf-item"><div class="pf-val">4+</div><div class="pf-key">Projects</div></div>
+              <div class="pf-item"><div class="pf-val">8.0</div><div class="pf-key">CGPA</div></div>
+              <div class="pf-item"><div class="pf-val">2026</div><div class="pf-key">Grad Year</div></div>
+            </div>
+          </div>
+          <div class="floating-chip chip1">☕ Java Dev</div>
+          <div class="floating-chip chip2">🤖 ML Enthusiast</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">Scroll to explore</div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <div class="quick-links">
+    <div class="quick-links-inner">
+      <a href="about.html" class="quick-link-item">
+        <div class="ql-icon">👤</div>
+        <div class="ql-text">
+          <div class="ql-title">About Me</div>
+          <div class="ql-sub">Background &amp; Education</div>
+        </div>
+        <div class="ql-arrow">↗</div>
+      </a>
+      <a href="skills.html" class="quick-link-item">
+        <div class="ql-icon">⚙</div>
+        <div class="ql-text">
+          <div class="ql-title">Skills</div>
+          <div class="ql-sub">Tech Stack &amp; Tools</div>
+        </div>
+        <div class="ql-arrow">↗</div>
+      </a>
+      <a href="projects.html" class="quick-link-item">
+        <div class="ql-icon">📱</div>
+        <div class="ql-text">
+          <div class="ql-title">Projects</div>
+          <div class="ql-sub">Android, Web &amp; ML</div>
+        </div>
+        <div class="ql-arrow">↗</div>
+      </a>
+      <a href="contact.html" class="quick-link-item">
+        <div class="ql-icon">✉</div>
+        <div class="ql-text">
+          <div class="ql-title">Contact</div>
+          <div class="ql-sub">Hire Me / Collaborate</div>
+        </div>
+        <div class="ql-arrow">↗</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">© 2025 <strong>Hamza Patel</strong>. All rights reserved. Built with ♥ in Gujarat, India.</div>
+    <div class="footer-right">
+      <a href="https://github.com/P-Hamza" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/patel-hamza-718001327" target="_blank">LinkedIn</a>
+      <a href="mailto:patelhamza558@gmail.com">Email</a>
+    </div>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

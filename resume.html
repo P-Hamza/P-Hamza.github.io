@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Hamza Patel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .resume-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* SIDEBAR */
+    .resume-sidebar {}
+    .resume-profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .resume-profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    .res-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--bg);
+      margin: 0 auto 16px;
+    }
+    .res-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .res-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .sidebar-section-title {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .sidebar-item {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .sidebar-item:last-child { border-bottom: none; }
+    .si-icon { font-size: 0.9rem; margin-top: 1px; flex-shrink: 0; }
+    .si-text {}
+    .si-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .si-val {
+      font-size: 0.8rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .si-val a { color: var(--accent); text-decoration: none; }
+    .si-val a:hover { text-decoration: underline; }
+
+    .lang-row { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px; }
+    .lang-item {}
+    .lang-name-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .lang-name { font-size: 0.82rem; color: var(--text); }
+    .lang-lvl { font-family: 'DM Mono', monospace; font-size: 0.66rem; color: var(--accent2); }
+    .lang-bar { height: 2px; background: var(--surface3); }
+    .lang-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+
+    /* MAIN CONTENT */
+    .resume-main {}
+    .res-section { margin-bottom: 52px; }
+    .res-section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .res-section-title span { font-size: 1.2rem; }
+
+    .res-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .res-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .res-item-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .res-item-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .res-item-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-dim);
+    }
+    .res-item-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent2);
+      text-align: right;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .res-grade {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    /* SKILLS IN RESUME */
+    .skills-inline { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-pill {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+
+    /* DOWNLOAD BTN */
+    .download-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 20px;
+    }
+    .download-txt {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+    .download-txt strong { color: var(--text); font-weight: 400; }
+
+    @media (max-width: 900px) {
+      .resume-layout { grid-template-columns: 1fr; }
+      .download-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">HP<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html"><span class="nav-num">01.</span> Home</a></li>
+    <li><a href="about.html"><span class="nav-num">02.</span> About</a></li>
+    <li><a href="skills.html"><span class="nav-num">03.</span> Skills</a></li>
+    <li><a href="projects.html"><span class="nav-num">04.</span> Projects</a></li>
+    <li><a href="resume.html"><span class="nav-num">05.</span> Resume</a></li>
+    <li><a href="contact.html"><span class="nav-num">06.</span> Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-hire">Hire Me →</a>
+  <div class="nav-hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a>
+  <a href="projects.html">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+  <div class="section">
+    <div class="section-eyebrow reveal">Career Summary</div>
+    <h1 class="section-title reveal">My <em>Resume</em></h1>
+
+    <!-- DOWNLOAD BAR -->
+    <div class="download-bar reveal">
+      <div class="download-txt">
+        <strong>Hamza Patel</strong> — Android Developer &amp; BCA Final Year Student, VNSGU · Gujarat, India
+      </div>
+      <a href="assets/Hamza_Resume.pdf" download class="btn btn-filled">⬇ Download PDF Resume</a>
+    </div>
+
+    <div class="resume-layout">
+      <!-- SIDEBAR -->
+      <div class="resume-sidebar reveal">
+        <div class="resume-profile-card">
+          <div class="res-avatar">HP</div>
+          <div class="res-name">Hamza Patel</div>
+          <div class="res-role">// Android Developer</div>
+          <div class="badge green" style="font-size:0.65rem;justify-content:center;">
+            <span class="dot-pulse"></span> Open to Work
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Contact</div>
+          <div class="sidebar-item">
+            <span class="si-icon">📞</span>
+            <div class="si-text">
+              <div class="si-label">Phone</div>
+              <div class="si-val">+91 6354592686</div>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <span class="si-icon">✉</span>
+            <div class="si-text">
+              <div class="si-label">Email</div>
+              <div class="si-val"><a href="mailto:patelhamza558@gmail.com">patelhamza558@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <span class="si-icon">🔗</span>
+            <div class="si-text">
+              <div class="si-label">LinkedIn</div>
+              <div class="si-val"><a href="https://linkedin.com/in/patel-hamza-718001327" target="_blank">patel-hamza-718001327</a></div>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <span class="si-icon">⌨</span>
+            <div class="si-text">
+              <div class="si-label">GitHub</div>
+              <div class="si-val"><a href="https://github.com/P-Hamza" target="_blank">github.com/P-Hamza</a></div>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <span class="si-icon">📍</span>
+            <div class="si-text">
+              <div class="si-label">Location</div>
+              <div class="si-val">Derol, Bharuch, Gujarat — 392020</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Languages</div>
+          <div class="lang-row">
+            <div class="lang-item">
+              <div class="lang-name-row"><span class="lang-name">Hindi</span><span class="lang-lvl">Native</span></div>
+              <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-name-row"><span class="lang-name">Gujarati</span><span class="lang-lvl">Native</span></div>
+              <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-name-row"><span class="lang-name">English</span><span class="lang-lvl">Proficient</span></div>
+              <div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Personal Info</div>
+          <div class="sidebar-item">
+            <span class="si-icon">🎂</span>
+            <div class="si-text">
+              <div class="si-label">Age</div>
+              <div class="si-val">21 years</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN -->
+      <div class="resume-main">
+        <!-- SUMMARY -->
+        <div class="res-section reveal">
+          <div class="res-section-title"><span>📋</span> Professional Summary</div>
+          <p style="font-size:0.92rem; line-height:1.78; color:var(--text-dim);">
+            Motivated and detail-oriented BCA Final Year student at Narmada College of Science and Commerce, VNSGU, with strong skills in Android development, Java programming, and machine learning. Experienced in building real-world applications using Firebase, MySQL, and modern development tools. Developed multiple academic and personal projects including Android apps and AI/ML prediction systems. Seeking an entry-level Software Developer or Android Developer position.
+          </p>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="res-section reveal">
+          <div class="res-section-title"><span>🎓</span> Education</div>
+
+          <div class="res-item">
+            <div>
+              <div class="res-item-title">Bachelor of Computer Applications (BCA)</div>
+              <div class="res-item-sub">Narmada College of Science and Commerce, VNSGU</div>
+              <div class="res-grade">Sem 1: 6.7 · Sem 2: 7.7 · Sem 3: 8.2 · Sem 4: 8.0 · Sem 5: 7.8 · Sem 6: Result Pending</div>
+            </div>
+            <div class="res-item-year">2023 — 2026</div>
+          </div>
+
+          <div class="res-item">
+            <div>
+              <div class="res-item-title">Higher Secondary (12th — Commerce)</div>
+              <div class="res-item-sub">The Dayadra High School, Bharuch</div>
+              <div class="res-grade">Percentage: 69%</div>
+            </div>
+            <div class="res-item-year">2022 — 2023</div>
+          </div>
+
+          <div class="res-item">
+            <div>
+              <div class="res-item-title">Secondary School (10th)</div>
+              <div class="res-item-sub">The Dayadra High School, Bharuch</div>
+              <div class="res-grade">Percentage: 72%</div>
+            </div>
+            <div class="res-item-year">2020 — 2021</div>
+          </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="res-section reveal">
+          <div class="res-section-title"><span>📱</span> Key Projects</div>
+
+          <div class="res-item">
+            <div>
+              <div class="res-item-title">Campus Connect — Smart College Android App</div>
+              <div class="res-item-sub">Android Application · Java, Firebase, Android Studio, XML</div>
+              <div class="res-item-desc">Complete Android app with login auth, student/faculty modules, event notifications and notice management system. Firebase Realtime Database used for secure data storage.</div>
+            </div>
+            <div class="res-item-year">2024</div>
+          </div>
+
+          <div class="res-item">
+            <div>
+              <div class="res-item-title">Car Wash Management System</div>
+              <div class="res-item-sub">Web Application · PHP, MySQL, HTML, CSS, XAMPP</div>
+              <div class="res-item-desc">Web-based management system for customer, booking, and service management. Implemented database connectivity and user-friendly interface to improve efficiency.</div>
+            </div>
+            <div class="res-item-year">2024</div>
+          </div>
+
+          <div class="res-item">
+            <div>
+              <div class="res-item-title">Player Performance Prediction System</div>
+              <div class="res-item-sub">Machine Learning · Python, Pandas, NumPy, Scikit-learn, Matplotlib</div>
+              <div class="res-item-desc">ML model predicting player performance using historical data. Applied data preprocessing, feature selection, and supervised learning to generate accurate predictions.</div>
+            </div>
+            <div class="res-item-year">2024</div>
+          </div>
+
+          <div class="res-item">
+            <div>
+              <div class="res-item-title">Unit Converter — Android Utility App</div>
+              <div class="res-item-sub">Android Application · Java, Android Studio, XML</div>
+              <div class="res-item-desc">Android app to convert units of length, mass, speed, and volume with a simple, user-friendly interface and accurate calculation logic.</div>
+            </div>
+            <div class="res-item-year">2023</div>
+          </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="res-section reveal">
+          <div class="res-section-title"><span>⚙</span> Technical Skills</div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Programming Languages</div>
+              <div class="skills-inline">
+                <span class="skill-pill">Java</span><span class="skill-pill">Kotlin</span>
+                <span class="skill-pill">Python</span><span class="skill-pill">PHP</span>
+                <span class="skill-pill">C / C++</span><span class="skill-pill">HTML &amp; CSS</span>
+                <span class="skill-pill">VB.NET</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Android &amp; Tools</div>
+              <div class="skills-inline">
+                <span class="skill-pill">Android Studio</span><span class="skill-pill">Firebase</span>
+                <span class="skill-pill">MySQL</span><span class="skill-pill">Oracle</span>
+                <span class="skill-pill">GitHub</span><span class="skill-pill">VS Code</span>
+                <span class="skill-pill">XAMPP</span><span class="skill-pill">Jupyter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="assets/Hamza_Resume.pdf" download class="btn btn-filled">⬇ Download Resume</a>
+          <a href="contact.html" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-left">© 2025 <strong>Hamza Patel</strong>. All rights reserved.</div>
+    <div class="footer-right">
+      <a href="https://github.com/P-Hamza" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/patel-hamza-718001327" target="_blank">LinkedIn</a>
+      <a href="mailto:patelhamza558@gmail.com">Email</a>
+    </div>
+  </footer>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
